@@ -11,6 +11,23 @@ import javax.swing.JTextField;
 import java.sql.*;
 
 public class first  extends JFrame{
+	private static String dbPassword;
+
+	private static String getDbPassword() {
+		if (dbPassword == null) {
+			dbPassword = System.getenv("DB_PASSWORD");
+			if (dbPassword == null || dbPassword.isEmpty()) {
+				dbPassword = javax.swing.JOptionPane.showInputDialog(
+						null, "MySQL password for user 'root':");
+			}
+			if (dbPassword == null) {
+				dbPassword = "";
+			}
+		}
+		return dbPassword;
+	}
+
+
 
 	JLabel lbl1,lbl2,lbl3,lbl4;
 	JTextField txtrno,txtname,txtmarks;
@@ -79,7 +96,7 @@ public class first  extends JFrame{
 				// TODO Auto-generated method stub
 				try {
 					Class.forName("com.mysql.cj.jdbc.Driver");
-					Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", "Rohini@341999");
+					Connection con= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", getDbPassword());
 					Statement st= con.createStatement();
 					//String rno=txtrno.getText();
 					st.executeUpdate("insert into marks values("+txtrno.getText()+", ' "+txtname.getText()+" ', "+txtmarks.getText()+" )");
@@ -103,7 +120,7 @@ public class first  extends JFrame{
 				try {
 					System.out.print("hello");
 					Class.forName("com.mysql.cj.jdbc.Driver");
-					Connection conn= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", "Rohini@341999");
+					Connection conn= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", getDbPassword());
 					Statement st1= conn.createStatement();
 					st1.executeUpdate("update marks set name= ' "+txtname.getText()+" ', marks="+txtmarks.getText()+" where id=" +txtrno.getText()+ "");
 					JOptionPane.showMessageDialog(null, "Record Updated");
@@ -126,7 +143,7 @@ public class first  extends JFrame{
 				// TODO Auto-generated method stub
 				try {
 					Class.forName("com.mysql.cj.jdbc.Driver");
-					Connection connn= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", "Rohini@341999");
+					Connection connn= DriverManager.getConnection("jdbc:mysql://localhost:3306/registrationcrud", "root", getDbPassword());
 					Statement st2= connn.createStatement();
 					st2.executeUpdate("delete from marks where id=" +txtrno.getText()+ "");
 					JOptionPane.showMessageDialog(null, "Record Deleted");

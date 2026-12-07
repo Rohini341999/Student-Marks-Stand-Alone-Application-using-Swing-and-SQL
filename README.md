@@ -64,8 +64,10 @@ java first
 
 ## Security note
 
-The original source contains a hardcoded local MySQL password. Replace it with an
-environment variable or a credentials file before running.
+The original source contained a hardcoded local MySQL password. It now reads the
+password from the `DB_PASSWORD` environment variable and falls back to a prompt dialog
+if it is not set, so no credential is stored in the source. The old password is still
+present in git history — rotate it if this database is reachable.
 
 ## Author
 
